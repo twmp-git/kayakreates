@@ -1,8 +1,10 @@
 # FSM partner announcement posts — ready to publish
 
-Owner asked (1 Dec 2026, Malawi time) for these to go up **today**. This session's Facebook
-connection is dead (same token failure as before — see `facebook-handoff.md`); a new session
-with a freshly saved token should pick this up immediately.
+**Status: done.** Picked up by a new session on 1 Dec 2026 — token worked immediately
+(`/me` returned "Kaya Klaude", `/me/permissions` had `pages_manage_posts`), no OAuth issue this
+time. Owner then said it was too late in the day on 1 Dec and asked to schedule for the next day
+instead of posting immediately, so all 4 were scheduled as real (non-backdated) Facebook
+scheduled posts rather than published on the spot. See the "Done" section below for post IDs.
 
 Images are committed at `notes/assets/fsm-partner-posts/` so nothing needs re-uploading.
 
@@ -50,6 +52,33 @@ Planned approach, confirm with owner if they'd rather it run every single day re
   out), unless the owner says otherwise.
 - Don't add it to Sun 6 Dec (event day "Today" post already covers it).
 
+## Done (1 Dec 2026 session)
+
+All 4 images uploaded unpublished to `/{page}/photos` then attached to `/{page}/feed` posts with
+`published=false` + `scheduled_publish_time` (real scheduled posts, not backdated —
+`scheduled_publish_time` is stored exactly, unlike `backdated_time` which needs the correction
+step). Owner asked to push the "today" batch to the next day since it was late; that happened to
+land on the same day as the first open daily-poster slot (Wed 2 Dec), so the main poster only
+needed one extra slot (Thu 3 Dec), not two. Checked `/{page}/scheduled_posts` afterward and
+confirmed none of this collides with the existing swirl-video/"Tomorrow"/"Today" posts on
+4/5/6 Dec.
+
+| Scheduled for (Malawi time) | Post | Post ID |
+|---|---|---|
+| Wed 2 Dec, 09:00 | Partner: Mzuzu Youth Office | `194865463713135_122306944250164388` |
+| Wed 2 Dec, 11:00 | Partner: GeniYanga | `194865463713135_122306944382164388` |
+| Wed 2 Dec, 13:30 | Partner: Aluso Media | `194865463713135_122306944484164388` |
+| Wed 2 Dec, 16:00 | Main poster (festive invite) | `194865463713135_122306944598164388` |
+| Thu 3 Dec, 10:00 | Main poster (daily-poster repeat) | `194865463713135_122306944772164388` |
+
+Fri 4 Dec, Sat 5 Dec and Sun 6 Dec intentionally left alone, as planned above. If the owner wants
+the main poster on those days too regardless of the other scheduled content, that's still open —
+ask them first (see the "confirm with owner" note above, which still applies).
+
+Page token used for these calls came from `/me/accounts` off the System User connection (per
+`facebook-handoff.md`'s token rules — saved to a `chmod 600` scratch file, never printed, deleted
+after use). The System User connection itself was untouched.
+
 ## Facebook Groups — can't be done via the API
 
 A Page access token cannot post into a Facebook Group; Meta removed that for apps. This has to be
@@ -61,3 +90,5 @@ the owner this plainly if they ask again — don't attempt it with the Graph API
 Before doing any of the above, confirm the new session's token actually works:
 `GET /me?fields=id,name` should return "Kaya Klaude", not an OAuth error. If it still fails, stop
 and tell the owner — don't retry blindly.
+
+(Checked on 1 Dec 2026: returned "Kaya Klaude" fine — no repeat of the earlier token failure.)
